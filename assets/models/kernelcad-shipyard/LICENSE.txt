@@ -1,0 +1,12 @@
+KernelCAD Shipyard models in this folder are listed as CC0 1.0 Universal on their source pages.
+The source pages and public GLB downloads are:
+
+- Dock gate caisson: https://kernelcad.com/catalog/shipyard/dock-gate-caisson/
+- Dockside service hose reel: https://kernelcad.com/catalog/shipyard/dockside-service-hose-reel/
+- Dockside work platform: https://kernelcad.com/catalog/shipyard/dockside-work-platform/
+- Drydock access stair tower: https://kernelcad.com/catalog/shipyard/drydock-access-stair-tower/
+- Floating drydock pontoon module: https://kernelcad.com/catalog/shipyard/floating-drydock-pontoon-module/
+- Hull block fabrication jig: https://kernelcad.com/catalog/shipyard/hull-block-fabrication-jig/
+- Keel block stack: https://kernelcad.com/catalog/shipyard/keel-block-stack/
+
+CC0 1.0 legal code: https://creativecommons.org/publicdomain/zero/1.0/

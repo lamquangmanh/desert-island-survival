@@ -1,0 +1,52 @@
+.market-panel {
+  position: fixed;
+  z-index: 20;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  color: #f1f8f6;
+  background: #102b32;
+  border: 1px solid #8fc4c1;
+  border-radius: 0.75rem;
+}
+
+.market-panel header, .market-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.market-form, .market-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.market-form label {
+  display: grid;
+}
+
+.market-form input {
+  width: 7rem;
+}
+
+.market-row {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #41626a;
+}
+
+.harbor-scene {
+  display: block;
+  width: 100%;
+  height: 18rem;
+  touch-action: none;
+}
+
+.harbor-scene[hidden] {
+  display: none;
+}

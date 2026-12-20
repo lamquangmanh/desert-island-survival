@@ -1,0 +1,65 @@
+Island expansion model sources and licenses
+
+The following unmodified models are licensed under Creative Commons
+Attribution 3.0 Unported. Include the creator, model link, license link,
+and an indication of any changes when distributing the models or a game
+using them. License: https://creativecommons.org/licenses/by/3.0/
+
+wild-boar.glb: Boar by Poly by Google
+https://poly.pizza/m/57fSWum6F1P
+black-bear.glb: Black bear by Poly by Google
+https://poly.pizza/m/56ym_pyVnel
+bear-running.glb: Running Brown Bear by Google Data Arts Team
+https://poly.pizza/m/Coppphok4P
+parrot.glb: Parrot by Poly by Google
+https://poly.pizza/m/dpl7B31PqWX
+sparrow.glb: Sparrow by Poly by Google
+https://poly.pizza/m/3rTjKefT184
+apple-tree.glb: Apple tree by Poly by Google
+https://poly.pizza/m/cpg6wP8JCyQ
+stalactites-gems.glb: Stalactites & gems by QuestionMark
+https://poly.pizza/m/8M4vy4qjdtK
+turtle.glb: Turtle by Poly by Google
+https://poly.pizza/m/2LCcq8vhqJ3
+river-otter.glb: River otter by Poly by Google
+https://poly.pizza/m/dJW3JeUWXQ-
+squirrel.glb: Squirrel by Poly by Google
+https://poly.pizza/m/64Yw0UoayhC
+squirrel-monkey.glb: Squirrel monkey by Poly by Google
+https://poly.pizza/m/8J_6QDW6au1
+banana-tree.glb: Banana Tree by Poly by Google
+https://poly.pizza/m/d0WJSiuOz6o
+tree-branch.glb: Tree branch by Poly by Google
+https://poly.pizza/m/8w-ed__H6Tl
+cave-minerals.glb: Cave Minerals by SimplePolygon
+https://poly.pizza/m/l51xGk3wbv
+
+The following models by Quaternius are dedicated to the public domain
+under CC0 1.0; attribution is not required.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+rabbit.glb: Bunny, https://poly.pizza/m/irZjWFARyl
+bird-animated.glb: Birb, https://poly.pizza/m/gZ2ExU9OAB
+pig-animated.glb: Pig, https://poly.pizza/m/TNvG3QUFlp
+fish.glb: Fish, https://poly.pizza/m/BEcU9rjiAq
+clownfish.glb: Clownfish, https://poly.pizza/m/769fHo3eEB
+fishing-rod.glb: Fishing Rod, https://poly.pizza/m/0YAR0Lg58p
+bamboo.glb: Bamboo, https://poly.pizza/m/xBPj13w3JQ
+wheat.glb: Wheat, https://poly.pizza/m/lPspzfC8Pu
+frog.glb: Frog, https://poly.pizza/m/9Z2V8fpazF
+bat.glb: Bat, https://poly.pizza/m/hNO9XvjlKa
+shark.glb: Shark, https://poly.pizza/m/YYsK3gRCBZ
+crab-enemy.glb: Crab Enemy, https://poly.pizza/m/Gs3yfsV5lB
+palm-tree.glb: Palm Tree, https://poly.pizza/m/A6cKJYFsIb
+fern.glb: Fern, https://poly.pizza/m/jqcanvH7D6
+lilypad.glb: Lilypad, https://poly.pizza/m/TI6ukUlsLh
+pine-tree.glb: Pine, https://poly.pizza/m/79gmlLnweB
+twisted-tree.glb: Twisted Tree, https://poly.pizza/m/8oraKn9m0x
+mushroom.glb: Mushroom, https://poly.pizza/m/db1tjMhmiA
+shelf-mushroom.glb: Mushroom Laetiporus, https://poly.pizza/m/mxDOl0n6zt
+grass-clump.glb: Grass, https://poly.pizza/m/iw6l7gqcdQ
+
+The following model by Kenney is dedicated to the public domain under CC0 1.0.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+pineapple.glb: Pineapple, https://poly.pizza/m/VFFBOLXqB2

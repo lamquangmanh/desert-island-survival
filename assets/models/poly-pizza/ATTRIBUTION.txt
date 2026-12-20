@@ -1,0 +1,35 @@
+The Parachute, Greenhouse, Hospital, and Generator models are licensed under
+Creative Commons Attribution 3.0 Unported (CC BY 3.0). Include their attribution
+text and links below when distributing these models or a game that uses them.
+
+Parachute by Poly by Google [CC-BY] via Poly Pizza
+https://poly.pizza/m/3Z7vJ96JIEB
+Creator: https://poly.pizza/u/Poly%20by%20Google
+License: https://creativecommons.org/licenses/by/3.0/
+
+Greenhouse by J-Toastie [CC-BY] via Poly Pizza
+https://poly.pizza/m/exys3emjr1
+Creator: https://poly.pizza/u/J-Toastie
+License: https://creativecommons.org/licenses/by/3.0/
+
+Hospital by Poly by Google [CC-BY] via Poly Pizza
+https://poly.pizza/m/asNvyjkcSG1
+Creator: https://poly.pizza/u/Poly%20by%20Google
+License: https://creativecommons.org/licenses/by/3.0/
+
+Generator by KolosStudios [CC-BY] via Poly Pizza
+https://poly.pizza/m/K58RQ63qR5
+Creator: https://poly.pizza/u/KolosStudios
+License: https://creativecommons.org/licenses/by/3.0/
+
+Shipping Port by Quaternius is dedicated to the public domain under CC0 1.0.
+Attribution is not required; source: https://poly.pizza/m/mJXJPCIkbM
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+Wood Tent 2 by CircuitZ is dedicated to the public domain under CC0 1.0.
+Saved as Leaf_Shelter.glb (Q01 lean-to shelter); source: https://poly.pizza/m/QQ9MNNWvpf
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+Hut by Quaternius is dedicated to the public domain under CC0 1.0.
+Saved as Command_Hut.glb (Q05 command post); source: https://poly.pizza/m/wxi3kAu5ey
+License: https://creativecommons.org/publicdomain/zero/1.0/

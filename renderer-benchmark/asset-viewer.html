@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1b20" />
+    <title>Asset viewer — Đảo sinh tồn</title>
+    <link rel="stylesheet" href="/src/asset-viewer.css" />
+  </head>
+  <body class="asset-viewer-page">
+    <main class="viewer-layout">
+      <header class="viewer-header">
+        <div>
+          <strong>Đảo sinh tồn · Asset viewer</strong>
+          <span id="load-status" role="status">Đang khởi tạo Babylon.js…</span>
+        </div>
+        <a href="/">Quay lại renderer benchmark</a>
+      </header>
+      <section class="viewer-stage">
+        <canvas id="asset-scene" aria-label="Toàn bộ model 3D trong scene"></canvas>
+        <div class="scene-help">Kéo chuột để xoay · lăn chuột để zoom · nhấn Reset để xem toàn bộ</div>
+      </section>
+      <aside class="viewer-panel">
+        <label class="filter-label" for="category-filter">Nhóm model</label>
+        <select id="category-filter">
+          <option value="all">Tất cả model</option>
+          <option value="characters">Nhân vật</option>
+          <option value="nature">Nature Kit</option>
+          <option value="survival">Sinh tồn, tài nguyên &amp; thực phẩm</option>
+          <option value="naval">Hàng hải</option>
+          <option value="wildlife">Động vật</option>
+        </select>
+        <label class="filter-label" for="asset-search">Tìm model</label>
+        <input id="asset-search" type="search" placeholder="Tên model..." autocomplete="off" />
+        <div id="asset-list" class="asset-list" aria-label="Danh sách model"></div>
+        <div class="animation-controls">
+          <h1 id="selected-title">Chọn một model</h1>
+          <label class="filter-label" for="animation-select">Animation</label>
+          <select id="animation-select" disabled>
+            <option value="">Model này không có animation</option>
+          </select>
+          <div class="control-row">
+            <button id="toggle-animation" type="button" disabled>Tạm dừng</button>
+            <label for="animation-speed">Tốc độ</label>
+            <input id="animation-speed" type="range" min="0.25" max="2" step="0.25" value="1" />
+            <output id="speed-value" for="animation-speed">1×</output>
+          </div>
+          <label class="normalize-option">
+            <input id="normalize-size" type="checkbox" checked />
+            Chuẩn hóa kích thước từng ô
+          </label>
+          <button id="reset-camera" type="button">Xem toàn bộ scene</button>
+          <p class="viewer-note">Các model được hiển thị đồng thời. Nhân vật phát idle mặc định; chọn model để đổi animation. Bỏ chuẩn hóa để kiểm tra scale gốc.</p>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="/src/asset-viewer.ts"></script>
+  </body>
+</html>

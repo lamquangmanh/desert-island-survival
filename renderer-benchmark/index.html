@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1b20" />
+    <title>Renderer benchmark — Đảo sinh tồn</title>
+  </head>
+  <body>
+    <main id="app">
+      <header class="toolbar">
+        <div class="brand">
+          <strong>Đảo sinh tồn · Renderer benchmark</strong>
+          <span id="renderer-label">Đang khởi tạo…</span>
+        </div>
+        <a href="/asset-viewer.html">Xem toàn bộ model GLB</a>
+        <label>
+          Renderer
+          <select id="engine">
+            <option value="babylon">Babylon.js</option>
+            <option value="three">Three.js</option>
+          </select>
+        </label>
+        <label>
+          Tải cảnh
+          <select id="workload">
+            <option value="standard">Chuẩn — 600 cây</option>
+            <option value="stress">Nặng — 1.500 cây</option>
+          </select>
+        </label>
+        <label>
+          Đo
+          <select id="duration">
+            <option value="15">15 giây</option>
+            <option value="30">30 giây</option>
+          </select>
+        </label>
+        <button id="run-test" type="button">Chạy đo</button>
+        <button id="reset-scene" type="button">Tải lại cảnh</button>
+      </header>
+      <section class="stage">
+        <canvas id="scene" aria-label="Cảnh benchmark 3D"></canvas>
+        <aside class="panel">
+          <h1 id="engine-title">Đang tải renderer</h1>
+          <p>WASD di chuyển · Shift chạy · kéo chuột xoay camera · lăn chuột đổi zoom · E thu thập</p>
+          <dl>
+            <div><dt>FPS hiện tại</dt><dd id="fps-live">—</dd></div>
+            <div><dt>Draw calls/frame</dt><dd id="draw-calls">—</dd></div>
+            <div><dt>Tải engine + scene</dt><dd id="startup">—</dd></div>
+            <div><dt>Vật phẩm nhặt</dt><dd id="collected">0</dd></div>
+            <div><dt>Heap JS</dt><dd id="heap">—</dd></div>
+          </dl>
+          <p id="measurement" class="measurement">Chưa có kết quả đo.</p>
+          <button id="download" type="button" disabled>Tải kết quả JSON</button>
+          <p class="note">Cùng WebGL2, 1280×720, pixel ratio 1, cùng seed và cảnh procedural. Để so sánh, chạy lần lượt hai engine trong cùng trình duyệt.</p>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

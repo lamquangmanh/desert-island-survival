@@ -1,0 +1,110 @@
+// Shared error codes. apps/client/src/shared/game-data/error-codes.ts must stay
+// an exact copy; the client translates every code in its locale files.
+
+export const ERROR_CODES = [
+  // Generic
+  'VALIDATION_FAILED',
+  'NOT_FOUND',
+  'FORBIDDEN',
+  'RATE_LIMITED',
+  'INTERNAL_ERROR',
+  // Account and session
+  'AUTH_REQUIRED',
+  'SESSION_EXPIRED',
+  'INVALID_CREDENTIALS',
+  'USERNAME_TAKEN',
+  // Island state and commands
+  'ISLAND_NOT_FOUND',
+  'STATE_CONFLICT',
+  'UNKNOWN_ACTION',
+  'PROFILE_REQUIRED',
+  'PROFILE_ALREADY_SET',
+  'PROFILE_INCOMPLETE',
+  'QUEST_NOT_ACTIVE',
+  'PREREQUISITE_REQUIRED',
+  'ALREADY_COMPLETED',
+  'INVALID_TARGET',
+  'INVALID_CHOICE',
+  'INSUFFICIENT_ITEMS',
+  'INVENTORY_FULL',
+  'STORAGE_FULL',
+  'CARGO_FULL',
+  'CARGO_UNAVAILABLE',
+  'VOYAGE_INACTIVE',
+  'VOYAGE_AT_SEA',
+  'RAFT_OUT_OF_RANGE',
+  'RAFT_REQUIRED',
+  'VOYAGE_BLOCKED',
+  'MARKET_UNAVAILABLE',
+  'MARKET_FUNDS',
+  'MARKET_STATUS',
+  'MARKET_LIMIT',
+  'MARKET_BALANCE_LIMIT',
+  'IDEMPOTENCY_CONFLICT',
+  'POWER_UNAVAILABLE',
+  'POWER_TEST_ACTIVE',
+  'POLICY_LOCKED',
+  // Position
+  'POSITION_REQUIRED',
+  'OUT_OF_RANGE',
+  'INVALID_POSITION',
+  'OUT_OF_BOUNDS',
+  'MOVE_TOO_FAST',
+  'STAMINA_EXHAUSTED',
+  'PLAYER_INCAPACITATED',
+  'ATTACK_COOLDOWN',
+  'OBSERVATION_UNSAFE',
+  'PATH_BLOCKED',
+  // Gathering, crafting, equipment
+  'TOOL_REQUIRED',
+  'NODE_DEPLETED',
+  'GATHER_IN_PROGRESS',
+  'LEVEL_LOCKED',
+  'TOOL_ALREADY_OWNED',
+  'NOT_EQUIPPABLE',
+  'SLOT_EMPTY',
+  'CANNOT_UNEQUIP_BAG',
+  // Storm
+  'STRUCTURE_NOT_BUILT',
+  'ALREADY_REINFORCED',
+  'ALL_REINFORCED',
+  'STORM_NOT_READY',
+  'REINFORCE_MORE',
+  'STORM_ALREADY_PASSED',
+  'NO_STORM_DAMAGE',
+  'REPAIR_BEFORE_LEVEL_UP',
+  'CROP_NOT_READY',
+  'CROP_STATE_INVALID',
+  'NO_VILLAGER_OUTPUT',
+  'MAP_MARKERS_FULL',
+  // Social
+  'PLAYER_NOT_FOUND',
+  'CANNOT_TARGET_SELF',
+  'PLAYER_BLOCKED',
+  'ALREADY_FRIENDS',
+  'FRIEND_REQUEST_EXISTS',
+  'FRIEND_LIMIT',
+  'FRIEND_REQUEST_NOT_FOUND',
+  'FRIENDSHIP_NOT_FOUND',
+  'INVALID_RECIPIENT',
+  'FRIENDS_ONLY_MESSAGES',
+  'MESSAGE_NOT_FOUND',
+  'REPORT_MESSAGE_MISMATCH',
+  'ALREADY_REPORTED',
+  'MESSAGE_INVALID',
+  'MESSAGE_EMPTY',
+  'MESSAGE_TOO_LONG',
+  'DUPLICATE_MESSAGE',
+] as const;
+
+export type ErrorCode = (typeof ERROR_CODES)[number];
+
+export type ErrorParamValue =
+  | string
+  | number
+  | boolean
+  | null
+  | ErrorParamValue[]
+  | { [key: string]: ErrorParamValue };
+
+export type ErrorParams = Record<string, ErrorParamValue>;

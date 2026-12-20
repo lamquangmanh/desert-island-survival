@@ -1,0 +1,89 @@
+.guide-chip {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(420px, calc(100% - 600px));
+  padding: 6px 8px 6px 10px;
+  border: 1px solid #f4d06f55;
+  border-radius: 14px;
+  background: #14201bdd;
+  color: #f3ead6;
+  box-shadow: 0 6px 18px #0006;
+  backdrop-filter: blur(6px);
+}
+
+.guide-chip.is-raised {
+  bottom: 92px;
+}
+
+.guide-icon {
+  font-size: 18px;
+}
+
+.guide-text {
+  display: grid;
+  min-width: 0;
+}
+
+.guide-text small {
+  overflow: hidden;
+  color: #e6cb8d;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.guide-text strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guide-travel,
+.guide-trail-toggle {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border: 1px solid #f4d06f66;
+  border-radius: 10px;
+  background: #f4d06f1a;
+  color: #f8e7b5;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.guide-travel kbd {
+  margin-left: 2px;
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.guide-travel.is-active {
+  background: #f4d06f;
+  color: #1d261f;
+}
+
+.guide-travel:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.guide-trail-toggle {
+  padding: 5px 7px;
+}
+
+@media (max-width: 720px) {
+  .guide-chip,
+  .guide-chip.is-raised {
+    bottom: calc(43% + 168px);
+    max-width: calc(100% - 16px);
+  }
+}

@@ -1,0 +1,60 @@
+name: CD
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: island-dev-release
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  images:
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+      - name: Build and push server
+        run: |
+          docker build -t "quangmanhlam/island-server-dev:${GITHUB_SHA}" apps/server
+          docker push "quangmanhlam/island-server-dev:${GITHUB_SHA}"
+      - name: Build and push client
+        run: |
+          docker build -f apps/client/Dockerfile -t "quangmanhlam/island-client-dev:${GITHUB_SHA}" .
+          docker push "quangmanhlam/island-client-dev:${GITHUB_SHA}"
+
+  promote:
+    needs: images
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: lamquangmanh/gitops-config
+          ref: main
+          token: ${{ secrets.GIT_PAT }}
+      - uses: imranismail/setup-kustomize@v2
+      - name: Promote both images in one GitOps commit
+        run: |
+          cd microk8s/microservice/apps/island/overlays/dev
+          kustomize edit set image "island-server-image=quangmanhlam/island-server-dev:${GITHUB_SHA}" "island-client-image=quangmanhlam/island-client-dev:${GITHUB_SHA}"
+          kustomize build . >/dev/null
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add kustomization.yaml
+          if git diff --cached --quiet; then
+            echo "Images already promoted"
+            exit 0
+          fi
+          git commit -m "Promote island dev ${GITHUB_SHA}"
+          git push

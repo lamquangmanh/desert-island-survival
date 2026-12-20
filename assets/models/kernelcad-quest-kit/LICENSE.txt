@@ -1,0 +1,30 @@
+The KernelCAD models in this folder are listed as CC0 1.0 Universal on their source pages.
+Each page provides a public GLB download.
+
+- Camping backpack: https://kernelcad.com/catalog/outdoor-gear/camping-backpack/
+- Trail map case: https://kernelcad.com/catalog/outdoor-gear/map-case/
+- Trail compass: https://kernelcad.com/catalog/outdoor-gear/trail-compass/
+- Field binoculars: https://kernelcad.com/catalog/outdoor-gear/binoculars/
+- Field canteen: https://kernelcad.com/catalog/outdoor-gear/canteen/
+- First aid kit: https://kernelcad.com/catalog/medical/first-aid-kit/
+- Bandage roll: https://kernelcad.com/catalog/medical/bandage-roll/
+- Retro valve radio: https://kernelcad.com/catalog/electronics/retro-radio/
+- Notebook: https://kernelcad.com/catalog/office/notebook/
+- Flashlight: https://kernelcad.com/catalog/lighting/flashlight/
+- Cargo ship: https://kernelcad.com/catalog/marine/cargo-ship/
+- Motorboat: https://kernelcad.com/catalog/marine/motorboat/
+- Rescue lifeboat: https://kernelcad.com/catalog/marine/rescue-lifeboat/
+- Coiled mooring rope: https://kernelcad.com/catalog/marine/coiled-mooring-rope/
+- Life jacket: https://kernelcad.com/catalog/marine/life-jacket/
+- Dock ladder: https://kernelcad.com/catalog/marine/dock-ladder/
+- Life ring: https://kernelcad.com/catalog/marine/life-ring/
+- Throw rope bag: https://kernelcad.com/catalog/marine/throw-rope-bag/
+- Macro lens: https://kernelcad.com/catalog/photo-video-studio/macro-lens/
+- Plane-of-array irradiance sensor: https://kernelcad.com/catalog/solar-energy/plane-of-array-irradiance-sensor/
+- Solar data logger: https://kernelcad.com/catalog/solar-energy/solar-data-logger/
+- Ruined columns tile: https://kernelcad.com/catalog/terrain/ruins-column-tile/
+- Stone arch bridge: https://kernelcad.com/catalog/terrain/stone-arch-bridge/
+- Stone floor tile: https://kernelcad.com/catalog/terrain/stone-floor-tile/
+- Stone wall section: https://kernelcad.com/catalog/terrain/stone-wall-section/
+
+CC0 1.0 legal code: https://creativecommons.org/publicdomain/zero/1.0/

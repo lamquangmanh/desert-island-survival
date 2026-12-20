@@ -1,0 +1,23 @@
+.region-map {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100% - 24px));
+  max-height: 85%;
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid #e8cf8880;
+  border-radius: 14px;
+  background: #16241ff5;
+  color: #f3ead6;
+  box-shadow: 0 12px 40px #0009;
+}
+.region-map header { display: flex; align-items: center; justify-content: space-between; }
+.region-map h2 { margin: 0; font-size: 18px; }
+.region-map p { margin: 8px 0; font-size: 12px; }
+.region-map svg { display: block; width: 100%; aspect-ratio: 440 / 320; border-radius: 8px; cursor: crosshair; }
+.region-map text { font-size: 6px; fill: #fff9db; paint-order: stroke; stroke: #243927; stroke-width: 0.8px; }
+.region-map .map-pin { font-size: 8px; fill: #ff6961; }
+.map-buttons { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
