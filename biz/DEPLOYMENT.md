@@ -8,8 +8,9 @@ cần hai repo, quyền truy cập và vòng phát hành độc lập. Tách rep
 nhóm, quyền hoặc vòng đời thực sự độc lập.
 
 Theo các repo demo: GitHub Actions → Docker Hub → cập nhật Kustomize trong
-`gitops-config` → Argo CD → MicroK8s/Traefik. Workflow phát hành chỉ chạy thủ
-công; Argo Application cũng chưa được đăng ký tự động. HTTP và Socket.IO
+`gitops-config` → Argo CD → MicroK8s/Traefik. Workflow CD chạy thủ công,
+khi push hoặc tạo pull request vào `dev`. ApplicationSet GitOps có mục `island`
+cho môi trường `dev`; khi thay đổi được áp dụng, Argo tự đồng bộ. HTTP và Socket.IO
 `/api/socket.io` đi cùng HTTPS origin với client. Server chỉ chạy một replica:
 trạng thái/socket và các bộ định thời chưa được chứng minh hoạt động đa replica.
 Không bật HPA hoặc rollout có hai server đồng thời.
@@ -18,36 +19,38 @@ Không bật HPA hoặc rollout có hai server đồng thời.
 
 1. Commit/push thay đổi của **cả hai repo** theo quy trình của bạn. Trong repo
    `gitops-config`, các manifest nằm tại
-   `microk8s/microservice/apps/island/overlays/dev`; Application nằm tại
-   `microk8s/microservice/apps/island/application-dev.yaml`. Chúng không được
-   thêm vào ApplicationSet hiện có.
-2. Chọn hostname HTTPS riêng, trỏ DNS tới Traefik, thay `island.example.invalid`
-   trong `ingress.yaml` và `CLIENT_ORIGIN` trong `server.yaml` bằng cùng origin.
-   Cấp certificate hợp lệ và tạo TLS Secret `island-tls` trong namespace `dev`
+   `microk8s/microservice/apps/island/base` và `overlays/dev`; ApplicationSet
+   tạo Application `island-dev`. Không áp dụng thêm `application-dev.yaml`
+   riêng khi ApplicationSet đang quản lý cùng Application.
+2. Trỏ DNS `game.manhlam.name.vn` tới Traefik. Hostname trong `ingress.yaml`
+   và `CLIENT_ORIGIN` trong `configmap.yaml` phải luôn khớp nhau.
+   Cấp certificate hợp lệ cho domain và tạo TLS Secret `island-tls` trong namespace `dev`
    theo cơ chế quản lý secret của cluster.
 3. Chuẩn bị PostgreSQL bền vững riêng cho game, backup và kiểm tra restore.
    Tạo Secret `island-database` trong namespace `dev`, khóa `DATABASE_URL`,
    bằng cơ chế secret an toàn của cluster; không commit URL hoặc mật khẩu.
    Namespace và hai secret phải tồn tại **trước** sync đầu tiên. Database phải
    reachable từ pod; migration cần quyền tạo/sửa schema. Không dùng dữ liệu
-   thật để thử restore hoặc migration.
+   thật để thử restore hoặc migration. Game không sử dụng Redis, gRPC hay JWT:
+   phiên đăng nhập được lưu trong PostgreSQL. Không đưa mật khẩu vào ConfigMap.
+   Có thể dùng `postgres-external` của namespace `dev` nếu dịch vụ đó đã được
+   quản lý bởi ứng dụng khác; tạo database và tài khoản riêng cho game.
 4. Tạo hai Docker Hub repository `quangmanhlam/island-client-dev` và
    `quangmanhlam/island-server-dev`, hoặc sửa cả workflow và Kustomize nếu dùng
    tên khác. Cấu hình quyền pull nếu image private. Cấu hình GitHub environment
    `dev` cùng secrets `DOCKER_USERNAME`, `DOCKER_TOKEN` và `GIT_PAT` (quyền
    tối thiểu ghi repo GitOps). Bảo vệ environment bằng approval nếu cần.
    Không in hoặc đưa các secret vào lệnh shell/lịch sử.
-5. Đẩy repo GitOps với manifest đã cấu hình; chạy workflow **CD** từ commit
-   game muốn phát hành. Workflow chạy checks, build và
+5. Đảm bảo domain, secret, database và image đã sẵn sàng **trước** khi đưa mục
+   `island` của ApplicationSet lên nhánh được Argo theo dõi, vì auto-sync đang
+   bật. Chạy workflow **CD** từ commit game muốn phát hành. Workflow chạy checks, build và
    push hai image, sau đó cập nhật cả hai tag trong một commit GitOps. Nếu push
    GitOps thất bại do xung đột, kiểm tra trạng thái và chạy lại. Các tag mặc
    định `replace-with-commit-sha` không phải image để triển khai.
-6. Sau khi xác nhận tag, secret, domain và backup, đăng ký Application theo
-   quy trình quản trị Argo CD hiện có, ví dụ:
-   `kubectl apply -f microk8s/microservice/apps/island/application-dev.yaml`
-   từ repo GitOps. Chỉ làm bước này khi đã sẵn sàng: Application bật auto-sync,
-   prune và self-heal. Không áp dụng trực tiếp overlay bằng `kubectl apply -k`:
-   migration là Argo PreSync hook.
+6. Sau khi xác nhận tag, secret, domain và backup, kiểm tra Application
+   `island-dev` do ApplicationSet tạo. Application bật auto-sync, prune và
+   self-heal. Không áp dụng trực tiếp overlay bằng `kubectl apply -k`: migration
+   là Argo PreSync hook.
 
 PreSync chạy migration TypeORM từ **image server mới** trước khi áp dụng
 Deployment. Migration lỗi sẽ chặn sync; xem log Job `island-migration`.
