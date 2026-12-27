@@ -1,6 +1,7 @@
 import { io, type Socket } from "socket.io-client";
 import type { ErrorCode, ErrorParams } from "../game-data/error-codes";
 import { ApiError, readErrorCode } from "./http";
+import { SOCKET_PATH } from "./base-path";
 
 export type Ack<T> =
   | { ok: true; data: T }
@@ -39,7 +40,7 @@ export interface MoveResult {
 export function connectRealtime(): Socket {
   return io({
     autoConnect: false,
-    path: "/api/socket.io",
+    path: SOCKET_PATH,
     withCredentials: true,
     transports: ["websocket", "polling"],
   });

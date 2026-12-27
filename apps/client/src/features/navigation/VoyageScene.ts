@@ -13,6 +13,7 @@ import {
   Vector3,
 } from "@babylonjs/core";
 import "@babylonjs/loaders/glTF";
+import { modelUrl } from "../../shared/api/base-path";
 import {
   VOYAGE_DESTINATION,
   VOYAGE_HARBOR,
@@ -123,7 +124,7 @@ export async function createVoyageScene(
     flag.position.y = 1.5;
     flag.material = sail;
 
-    const response = await fetch("/models/kernelcad-quest-kit/cargo-ship.glb", { signal });
+    const response = await fetch(modelUrl("kernelcad-quest-kit/cargo-ship.glb"), { signal });
     if (!response.ok) throw new Error(`Cargo ship model request failed: ${response.status}.`);
     const model = new File([await response.blob()], "cargo-ship.glb", { type: "model/gltf-binary" });
     signal.throwIfAborted();

@@ -36,7 +36,7 @@ jobs:
           docker push "quangmanhlam/island-server-dev:${GITHUB_SHA}"
       - name: Build and push client
         run: |
-          docker build -f apps/client/Dockerfile -t "quangmanhlam/island-client-dev:${GITHUB_SHA}" .
+          docker build -f apps/client/Dockerfile --build-arg VITE_BASE_PATH=/desert-island-survival/ -t "quangmanhlam/island-client-dev:${GITHUB_SHA}" .
           docker push "quangmanhlam/island-client-dev:${GITHUB_SHA}"
 
   promote:

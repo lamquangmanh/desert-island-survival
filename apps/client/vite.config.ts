@@ -5,9 +5,17 @@ import { defineConfig } from "vite";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const apiTarget = process.env.ISLAND_API_PROXY_TARGET ?? "http://localhost:3000";
+// Sub-path the client is served under, e.g. "/desert-island-survival/". Default "/".
+const basePath = normalizeBasePath(process.env.VITE_BASE_PATH ?? "/");
+
+function normalizeBasePath(value: string): string {
+  const trimmed = value.replace(/^\/+|\/+$/g, "");
+  return trimmed === "" ? "/" : `/${trimmed}/`;
+}
 
 export default defineConfig({
   root: projectRoot,
+  base: basePath,
   plugins: [react()],
   publicDir: resolve(projectRoot, "../../assets"),
   preview: {

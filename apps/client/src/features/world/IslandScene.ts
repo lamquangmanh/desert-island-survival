@@ -26,6 +26,7 @@ import {
 } from "@babylonjs/core";
 import { SceneLoader } from "@babylonjs/core/Loading/sceneLoader.js";
 import "@babylonjs/loaders/glTF";
+import { modelUrl } from "../../shared/api/base-path";
 import type { CharacterGender } from "../../shared/api/http";
 import { t } from "../../i18n";
 import { placeLabel, resourceLabel, structureName } from "../../i18n/game-text";
@@ -355,7 +356,7 @@ async function importModel(
 ): Promise<ImportedModel> {
   const result = await SceneLoader.ImportMeshAsync(
     "",
-    `/models/${folder}/`,
+    modelUrl(folder),
     file,
     scene,
   );

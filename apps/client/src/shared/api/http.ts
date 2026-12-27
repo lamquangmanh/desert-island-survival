@@ -1,4 +1,5 @@
 import i18n from "../../i18n";
+import { API_BASE_PATH } from "./base-path";
 import { VOYAGE_HEIGHT, VOYAGE_WIDTH } from "../game-data/voyage";
 import { CAVE_BEAR_HOME } from "../game-data/world-layout";
 import {
@@ -149,7 +150,7 @@ export async function apiRequest<T>(
   if (options.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
-  const response = await fetch(`/api${path}`, {
+  const response = await fetch(`${API_BASE_PATH}${path}`, {
     ...options,
     headers,
     credentials: "include",
